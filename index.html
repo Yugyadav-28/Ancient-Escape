@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Temple Run Demo | Antigravity Games</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+</head>
+
+<body>
+    <div id="ui-layer">
+        <div id="start-screen" class="overlay">
+            <h1 class="glow-text">ANCIENT ESCAPE</h1>
+            <button id="start-button" class="premium-btn">START RUN</button>
+            <div class="controls-card">
+                <div class="control-item"><span>W / SPACE</span> : Jump</div>
+                <div class="control-item"><span>A / D</span> : Shift Lanes</div>
+                <div class="control-item"><span>S</span> : Slide</div>
+            </div>
+        </div>
+
+        <div id="hud" class="hidden">
+            <div class="score-container">
+                <span class="label">SCORE</span>
+                <span id="score-value">00000</span>
+            </div>
+            <div class="coin-container">
+                <span class="icon">🪙</span>
+                <span id="coin-value">0</span>
+            </div>
+        </div>
+
+        <div id="game-over" class="overlay hidden">
+            <h2 class="death-text">CAUGHT BY THE SHADOWS</h2>
+            <div class="final-stats">
+                <p>Final Score: <span id="final-score">0</span></p>
+                <p>Coins: <span id="final-coins">0</span></p>
+            </div>
+            <button id="restart-button" class="premium-btn">RETRY RUN</button>
+        </div>
+    </div>
+
+    <canvas id="game-canvas"></canvas>
+
+    <script type="module" src="src/main.js"></script>
+</body>
+
+</html>

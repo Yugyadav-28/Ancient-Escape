@@ -1,0 +1,211 @@
+:root {
+    --primary: #4a90e2;
+    --secondary: #deb887;
+    --accent: #ffa500;
+    --bg-dark: #aaddee;
+    --glass: rgba(255, 255, 255, 0.3);
+    --text-glow: 0 0 10px rgba(74, 144, 226, 0.5);
+    --font-main: 'Outfit', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: #333;
+    font-family: var(--font-main);
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+}
+
+#game-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100% !important;
+    height: 100% !important;
+    z-index: 1;
+}
+
+#ui-layer {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle, rgba(0, 0, 0, 0.4) 0%, rgba(0, 0, 0, 0.8) 100%);
+    backdrop-filter: blur(8px);
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+    pointer-events: auto;
+}
+
+.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.glow-text {
+    font-size: 5rem;
+    font-weight: 800;
+    letter-spacing: 0.5rem;
+    color: white;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+}
+
+.premium-btn {
+    padding: 1rem 3rem;
+    font-size: 1.2rem;
+    font-weight: 600;
+    letter-spacing: 0.2rem;
+    color: white;
+    background: var(--primary);
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 4px 20px rgba(74, 144, 226, 0.3);
+    margin: 2rem 0;
+    pointer-events: auto;
+}
+
+.premium-btn:hover {
+    transform: scale(1.05) translateY(-5px);
+    box-shadow: 0 10px 30px rgba(240, 192, 64, 0.5);
+    background: #ffd060;
+}
+
+.controls-card {
+    margin-top: 4rem;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(15px);
+    border-radius: 16px;
+    padding: 1.5rem 2.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.control-item {
+    font-size: 1.1rem;
+    color: white;
+    font-weight: 400;
+}
+
+.control-item span {
+    color: var(--accent);
+    font-weight: 800;
+    margin-right: 0.5rem;
+    background: rgba(0, 0, 0, 0.2);
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+}
+
+/* HUD Styles */
+#hud {
+    position: absolute;
+    top: 2rem;
+    width: 100%;
+    padding: 0 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+}
+
+.score-container,
+.coin-container {
+    background: var(--glass);
+    padding: 0.8rem 1.5rem;
+    border-radius: 12px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.score-container .label {
+    font-size: 0.7rem;
+    letter-spacing: 0.1rem;
+    opacity: 0.7;
+}
+
+#score-value {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--primary);
+}
+
+.coin-container {
+    flex-direction: row;
+    gap: 0.5rem;
+}
+
+#coin-value {
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+/* Game Over Styles */
+.death-text {
+    font-size: 3rem;
+    color: var(--accent);
+    margin-bottom: 2rem;
+    text-shadow: 0 0 20px rgba(255, 77, 77, 0.4);
+}
+
+.final-stats {
+    margin-bottom: 2rem;
+    text-align: center;
+    font-size: 1.5rem;
+}
+
+.final-stats p {
+    margin: 0.5rem 0;
+}
+
+#final-score {
+    color: var(--primary);
+    font-weight: 800;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.glow-text {
+    animation: pulse 4s infinite ease-in-out;
+}
